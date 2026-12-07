@@ -29,31 +29,6 @@ export function drawMap(container) {
             ...results.find(result => result.county_fips === county.id)
         }));
 
-        const missing = combined.filter(d =>
-            d.electoral_margin == null || !Number.isFinite(+d.electoral_margin)
-        );
-        
-        console.log("Counties without valid margins:", missing.length);
-        console.log(missing.map(d => ({
-            id: d.id,
-            name: d.properties.name,
-            margin: d.electoral_margin
-        })));
-
-        const alaskaMap = counties.filter(d => d.id.startsWith("02"));
-
-        const alaskaResults = results.filter(d =>
-            String(d.county_fips).padStart(5, "0").startsWith("02")
-        );
-
-        console.log("Map FIPS:");
-        console.log(alaskaMap.map(d => d.id));
-
-        console.log("Election FIPS:");
-        console.log(alaskaResults.map(d =>
-            String(d.county_fips).padStart(5, "0")
-        ));
-
         ready(combined);
     
     }).catch(error => console.error(error));
