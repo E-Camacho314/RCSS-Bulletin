@@ -21,7 +21,7 @@ group_cols = [
 ]
 
 # reading the original Data from MIT Election Lab, ensuring FIPS stays as a string
-results = pd.read_csv("/Users/erikcamacho/RCSS-Bulletin/data/raw/countypres_2000-2024.csv", dtype={'county_fips': str})
+results = pd.read_csv("/Users/erikcamacho/RCSS-Bulletin/main_application/public/data/raw/countypres_2000-2024.csv", dtype={'county_fips': str})
 
 # forcing FIPS to be 5 digits minimum
 results['county_fips'] = results['county_fips'].str.zfill(5)
@@ -74,10 +74,11 @@ final_results = pd.merge(dem_results, rep_results, on=mcolumns, validate='one_to
 final_results['total_major_party_votes'] = final_results['dem_votes'] + final_results['rep_votes']
 
 # get the margin between the Dem and Rep votes, + num means a shift to the left and - means a shift to the right (Meant to be used for later visualizations)
-final_results['margin'] = (((final_results['dem_votes'] - final_results['rep_votes']) / final_results['total_major_party_votes'])*100)
+final_results['electoral_margin'] = (((final_results['dem_votes'] - final_results['rep_votes']) / final_results['total_major_party_votes'])*100)
 
-# Load everything into a json file for use in the vizualizations
-final_results.to_json('/Users/erikcamacho/RCSS-Bulletin/data/processed/county_results.json', orient='records', lines=False)
+# Load everything into a json file for each year for use in the vizualizations
+for value, group in final_results.groupby("year"):
+    group.to_json(f'/Users/erikcamacho/RCSS-Bulletin/main_application/public/data/processed/county_results_{value}.json', orient='records', lines=False)
 
 pd.set_option('display.max_columns', None)
 
@@ -89,7 +90,7 @@ print("Missing FIPS:", final_results['county_fips'].isna().sum())
 
 print("Zero major-party votes:", (final_results['total_major_party_votes'] == 0).sum())
 
-print("Missing margins:", final_results['margin'].isna().sum())
+print("Missing margins:", final_results['electoral_margin'].isna().sum())
 
 print("Democratic rows:", len(dem_results))
 print("Republican rows:", len(rep_results))
