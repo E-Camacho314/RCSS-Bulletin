@@ -21,7 +21,9 @@ group_cols = [
 ]
 
 # reading the original Data from MIT Election Lab, ensuring FIPS stays as a string
-results = pd.read_csv("/Users/erikcamacho/RCSS-Bulletin/main_application/public/data/raw/countypres_2000-2024.csv", dtype={'county_fips': str})
+base = Path(__file__).resolve().parent
+path = base / "raw" / "countypres_2000-2024.csv"
+results = pd.read_csv(path, dtype={'county_fips': str})
 
 # forcing FIPS to be 5 digits minimum
 results['county_fips'] = results['county_fips'].str.zfill(5)
@@ -78,7 +80,7 @@ final_results['electoral_margin'] = (((final_results['dem_votes'] - final_result
 
 # Load everything into a json file for each year for use in the vizualizations
 for value, group in final_results.groupby("year"):
-    group.to_json(f'/Users/erikcamacho/RCSS-Bulletin/main_application/public/data/processed/county_results_{value}.json', orient='records', lines=False)
+    group.to_json(f'{base}/processed/county_results_{value}.json', orient='records', lines=False)
 
 pd.set_option('display.max_columns', None)
 

@@ -1,7 +1,12 @@
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
 
-export function drawMap(container) {
+export function drawMap(container, fileName) {
+    const map = d3.select(container);
+
+    map.selectAll("*").remove();
+
+    
     var margin = { top: 10, left: 0, right: 0, bottom: 0},
     height = 550 - margin.top - margin.bottom,
     width = 800 - margin.left - margin.right;
@@ -15,7 +20,7 @@ export function drawMap(container) {
 
     Promise.all([
         d3.json("/data/processed/counties-10m.json"),
-        d3.json("/data/processed/county_results_2008.json")
+        d3.json(fileName)
     ])
     .then(([data, results]) => {
 
@@ -28,6 +33,32 @@ export function drawMap(container) {
             ...county,
             ...results.find(result => result.county_fips === county.id)
         }));
+
+
+        const missing = combined.filter(d =>
+            d.electoral_margin == null || !Number.isFinite(+d.electoral_margin)
+        );
+        
+        console.log("Counties without valid margins:", missing.length);
+        console.log(missing.map(d => ({
+            id: d.id,
+            name: d.properties.name,
+            margin: d.electoral_margin
+        })));
+
+        const alaskaMap = counties.filter(d => d.id.startsWith("02"));
+
+        const alaskaResults = results.filter(d =>
+            String(d.county_fips).padStart(5, "0").startsWith("02")
+        );
+
+        console.log("Map FIPS:");
+        console.log(alaskaMap.map(d => d.id));
+
+        console.log("Election FIPS:");
+        console.log(alaskaResults.map(d =>
+            String(d.county_fips).padStart(5, "0")
+        ));
 
         ready(combined);
     
@@ -63,7 +94,7 @@ export function drawMap(container) {
             .enter().append("path")
             .attr("class", "county")
             .attr("d", path)
-            .attr("fill", d => (d.electoral_margin === NaN ? console.log(d.county_name) : (getColor(d.electoral_margin))))
+            .attr("fill", d => (d.electoral_margin === undefined ? "#e3e3e3" : (getColor(d.electoral_margin))))
 
     }
 }
