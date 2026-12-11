@@ -1,0 +1,30 @@
+#button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+#groups {
+    gap: 12px;
+}
+
+#button-container button {
+    padding: 10px 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Times New Roman', Times, serif;
+    background: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: 0.2s;  
+}
+
+#button-container button.selected {
+    background: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%));
+    color: white;
+}

@@ -5,10 +5,9 @@ import './Header.css';
 function Header() {
     return (
       <header className="header">
-        <div className="logo">MyBrand</div>
+        <div id="header">
           <NavLink 
-            to="/" 
-            style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
+            to="/"
           >
             Home
           </NavLink>
@@ -18,6 +17,7 @@ function Header() {
           >
             Election
           </NavLink>
+          MyBrand
           <NavLink 
             to="/comparison" 
             style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
@@ -30,12 +30,7 @@ function Header() {
           >
             About
           </NavLink>
-          <NavLink 
-            to="/contact" 
-            style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
-          >
-            Contact
-          </NavLink>
+        </div>
       </header>
     );
   }

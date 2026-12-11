@@ -12,18 +12,20 @@ const Contact = () => <h1>Contact Page</h1>;
 function App() {
   
   return (
-   <BrowserRouter>
-    <Header />
-    <main style={{ padding: '1rem' }}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/election" element={<ElectionView />} />
-        <Route path="/comparison" element={<ComparisonView />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </main>
-   </BrowserRouter>
+   <div className="gradient-bg">
+    <BrowserRouter>
+      <Header />
+      <main style={{ padding: '1rem' }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/election" element={<ElectionView />} />
+          <Route path="/comparison" element={<ComparisonView />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
+   </div>
   )
 }
 
