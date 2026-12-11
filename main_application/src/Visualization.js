@@ -15,8 +15,11 @@ export function drawMap(container, fileName) {
         .append("svg")
         .attr("height", height + margin.top + margin.bottom)
         .attr("width", width + margin.left + margin.right)
+        .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+        .call(d3.zoom().on("zoom", function (event) {
+            svg.attr("transform", event.transform)
+        }))
         .append("g")
-        .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
 
     Promise.all([
         d3.json("/data/processed/counties-10m.json"),
@@ -53,12 +56,10 @@ export function drawMap(container, fileName) {
         );
 
         console.log("Map FIPS:");
-        console.log(alaskaMap.map(d => d.id));
+        console.log(alaskaMap);
 
         console.log("Election FIPS:");
-        console.log(alaskaResults.map(d =>
-            String(d.county_fips).padStart(5, "0")
-        ));
+        console.log(alaskaResults);
 
         ready(combined);
     
@@ -82,11 +83,23 @@ export function drawMap(container, fileName) {
             max: d3.max(margins)
         };
 
-        const countyColor = 255 / (range.max - range.min);
-
         const getColor = function(val) { 
-            const delta = val - range.min;
-            return `rgb(${255 - delta * countyColor},0 , ${delta * countyColor})`;
+            const intensity = Math.abs(val) / Math.abs(range.max);
+            const lightness = 80 - (intensity * 48);
+
+            if (val > 0) {
+                return `hsl(210, 75%, ${lightness}%)`;
+            }
+            else if (val < 0) {
+
+                return `hsl(0, 75%, ${lightness}%)`;
+            }
+            else if (val == 0) {
+                return "#eee";
+            }
+            else {
+                return "#e3e3e3";
+            }
         }
         
         svg.selectAll()
