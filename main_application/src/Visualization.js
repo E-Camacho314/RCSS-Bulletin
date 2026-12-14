@@ -13,6 +13,7 @@ export function drawMap(container, fileName) {
 
     const svg = map.append("svg")
         .attr("id", "map-svg")
+        .attr("viewBox", `0 0 ${width} ${height}`)
         .attr("height", height + margin.top + margin.bottom)
         .attr("width", width + margin.left + margin.right);
 

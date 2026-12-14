@@ -58,3 +58,43 @@
     gap: 90px;
     text-align: center;  
 }
+
+@media (max-width: 700px) {
+    #info,
+    #DualElectionInfo {
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+    }
+
+    #totalVotes {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        font-size: 1rem;
+    }
+
+    #progressBars {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    #democratic img,
+    #republican img {
+        width: 85px;
+        height: 110px;
+    }
+
+    #button-container {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 0 8px;
+    }
+
+    #button-container button {
+        padding: 8px 12px;
+        font-size: 1rem;
+    }
+}

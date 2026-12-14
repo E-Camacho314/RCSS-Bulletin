@@ -2,7 +2,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 10px;
 }
 
@@ -21,10 +22,22 @@
     color: transparent;
     font-size: 1.25rem;
     cursor: pointer;
-    transition: 0.2s;  
+    transition: 0.2s;
 }
 
 #button-container button.selected {
     background: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%));
     color: white;
+}
+
+@media (max-width: 600px) {
+    #button-container {
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    #button-container button {
+        padding: 8px 12px;
+        font-size: 1rem;
+    }
 }

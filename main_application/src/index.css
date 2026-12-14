@@ -121,3 +121,15 @@ img {
   height: auto;
   object-fit: contain;
 }
+
+#map {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
