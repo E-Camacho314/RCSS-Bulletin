@@ -43,11 +43,11 @@
     object-fit: cover;
 }
 
-#progressBars {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 180px;
+#progressBar {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 #DualElectionInfo{
