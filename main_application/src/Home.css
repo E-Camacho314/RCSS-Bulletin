@@ -1,8 +1,10 @@
 #paragraph {
-    margin-left: 250px;
-    margin-right: 250px;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    text-align: left;
+    line-height: 1.7;
+    box-sizing: border-box;
 }
 
 #paragraph img {
@@ -19,7 +21,19 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     font-weight: bold;
     text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    #paragraph {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    #paragraph a {
+        font-size: 1.1rem;
+        overflow-wrap: anywhere;
+    }
 }
