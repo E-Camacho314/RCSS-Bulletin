@@ -5,6 +5,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    border: 1px solid;
+    border-image: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%)) 1;
     gap: 75px;
 }
 
@@ -20,5 +22,12 @@
 
 #header a.active {
     font-size: 1.25rem;
-    color: black;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+#header img {
+    height: 45px;
+    width: 70px;
+    object-fit: fill;
 }

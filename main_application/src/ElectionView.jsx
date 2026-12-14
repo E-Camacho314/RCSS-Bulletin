@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { drawMap } from './Visualization.js'
 import Selector from './components/Selector.jsx'
+import ElectionInfo from './components/ElectionInfo.jsx';
 
 function ElectionView() {
 
@@ -14,11 +15,14 @@ function ElectionView() {
   
   return (
    <div className="Main">
-    <Selector 
-        selected={currentFile}
-        onChange={setFile}
-    />
-    <div id="map" ref={mapRef}></div>
+        <Selector 
+            selected={currentFile}
+            onChange={setFile}
+        />
+        <ElectionInfo
+            fileName={currentFile}
+        />
+        <div id="map" ref={mapRef}></div>
    </div>
   )
 }

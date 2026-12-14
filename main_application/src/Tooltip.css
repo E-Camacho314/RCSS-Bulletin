@@ -1,0 +1,44 @@
+
+.tooltip {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    background: linear-gradient(90deg, hsl(197, 98%, 96%), hsl(2, 100%, 96%));
+    background-attachment: fixed;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 200px;
+    z-index: 1000;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.tooltip h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.tooltip p {
+    margin: 4px 0;
+    font-size: 13px;
+    background: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#tooltip info {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+}
+
+#demcandidate p{
+    color: hsl(197, 98%, 50%);
+}
+
+#repcandidate p{
+    color: hsl(2, 100%, 50%)
+}

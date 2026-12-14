@@ -1,5 +1,6 @@
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
+import { createTooltip, updateTooltip } from "./Tooltip";
 
 export function drawMap(container, fileName) {
     const map = d3.select(container);
@@ -8,11 +9,12 @@ export function drawMap(container, fileName) {
 
     
     var margin = { top: 10, left: 0, right: 0, bottom: 0},
-    height = 550 - margin.top - margin.bottom,
-    width = 800 - margin.left - margin.right;
+    height = 700 - margin.top - margin.bottom,
+    width = 1400 - margin.left - margin.right;
 
     var svg = d3.select("#map")
         .append("svg")
+        .attr("id", "map")
         .attr("height", height + margin.top + margin.bottom)
         .attr("width", width + margin.left + margin.right)
         .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
@@ -85,6 +87,18 @@ export function drawMap(container, fileName) {
             .attr("d", path)
             .attr("fill", d => (d.electoral_margin === undefined ? "#e3e3e3" : (getColor(d.electoral_margin))))
 
+        const tooltip = createTooltip(container);
+
+        svg.selectAll("path")
+            .on("mouseover", (event, d) => {
+                updateTooltip(tooltip, event, d);
+            })
+            .on("mousemove", (event, d) => {
+                updateTooltip(tooltip, event, d);
+            })
+            .on("mouseout", () => {
+                tooltip.style("visibility", "hidden");
+            });
     }
 }
 

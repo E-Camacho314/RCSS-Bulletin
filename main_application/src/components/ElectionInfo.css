@@ -1,0 +1,58 @@
+#info {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 10px;
+    gap: 90px;
+    text-align: center;
+}
+
+#totalVotes {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.25rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 230px;
+}
+
+#democratic, #republican {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#democratic {
+    color: hsl(197, 98%, 50%);
+}
+
+#republican {
+    color: hsl(2, 100%, 50%)
+}
+
+#democratic img, #republican img {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+}
+
+#progressBars {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 180px;
+}
+
+#DualElectionInfo{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 10px;
+    gap: 90px;
+    text-align: center;  
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { drawMap } from './Comparison.js'
 import DualSelector from './components/DualSelectors.jsx'
+import DualElectionInfo from './components/DualElections.jsx';
 
 function ComparisonView() {
 
@@ -22,6 +23,12 @@ function ComparisonView() {
         onChange1={setFile}
         onChange2={setFile2}
     />
+    <div id="info">
+    <DualElectionInfo
+        fileName1={currentFile1}
+        fileName2={currentFile2}
+    />
+    </div>
     <div id="map" ref={mapRef}></div>
    </div>
   )

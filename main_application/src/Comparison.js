@@ -1,5 +1,6 @@
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
+import { createTooltip, updateDualTooltip } from "./Tooltip";
 
 export function drawMap(container, fileName1, fileName2) {
     const map = d3.select(container);
@@ -8,8 +9,8 @@ export function drawMap(container, fileName1, fileName2) {
 
     
     var margin = { top: 10, left: 0, right: 0, bottom: 0},
-    height = 550 - margin.top - margin.bottom,
-    width = 800 - margin.left - margin.right;
+    height = 700 - margin.top - margin.bottom,
+    width = 1400 - margin.left - margin.right;
 
     var svg = d3.select("#map")
         .append("svg")
@@ -32,29 +33,27 @@ export function drawMap(container, fileName1, fileName2) {
             data,
             data.objects.counties
         ).features;
-
-        console.log(results1[0].electoral_margin)
-        console.log(results2[0].electoral_margin)
     
         const combined = counties.map(county => {
-            const result1 = results1.find(result => result.county_fips === county.id)
-            const result2 = results2.find(result => result.county_fips === county.id)
-
+            const result1 = results1.find(result => result.county_fips === county.id);
+            const result2 = results2.find(result => result.county_fips === county.id);
+        
             if (!result1 || !result2) {
                 return {
                     ...county,
-                    electoral_margin: null
+                    election1: null,
+                    election2: null,
+                    shift: null
                 };
             }
-
+        
             return {
                 ...county,
-                ...results1,
-                electoral_margin: result2.electoral_margin - result1.electoral_margin
-            }
+                election1: result1,
+                election2: result2,
+                shift: result2.electoral_margin - result1.electoral_margin
+            };
         });
-
-        console.log(combined[0].electoral_margin)
 
         ready(combined);
     
@@ -71,11 +70,11 @@ export function drawMap(container, fileName1, fileName2) {
 
         console.log(combined)
 
-        const margins = combined.map(d => +d.electoral_margin);
+        const shifts = combined.map(d => +d.shift);
         
         const range = {
-            min: d3.min(margins),
-            max: d3.max(margins)
+            min: d3.min(shifts),
+            max: d3.max(shifts)
         };
 
         const getColor = function(val) { 
@@ -99,7 +98,20 @@ export function drawMap(container, fileName1, fileName2) {
             .enter().append("path")
             .attr("class", "county")
             .attr("d", path)
-            .attr("fill", d => (d.electoral_margin === undefined ? "#e3e3e3" : (getColor(d.electoral_margin))))
+            .attr("fill", d => (d.shift === undefined ? "#e3e3e3" : (getColor(d.shift))))
+        
+        const tooltip = createTooltip(container);
+
+        svg.selectAll("path")
+            .on("mouseover", (event, d) => {
+                updateDualTooltip(tooltip, event, d);
+            })
+            .on("mousemove", (event, d) => {
+                updateDualTooltip(tooltip, event, d);
+            })
+            .on("mouseout", () => {
+                tooltip.style("visibility", "hidden");
+            });
 
     }
 }

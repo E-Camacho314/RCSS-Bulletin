@@ -17,7 +17,7 @@ function Header() {
           >
             Election
           </NavLink>
-          MyBrand
+          <img src="/RCSSBulletin Logo.png" alt="RCSS Bulletin Logo"></img>
           <NavLink 
             to="/comparison" 
             style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' })}
