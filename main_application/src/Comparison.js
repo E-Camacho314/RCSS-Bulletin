@@ -1,26 +1,39 @@
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
 import { createTooltip, updateDualTooltip } from "./Tooltip";
+import { createLegend } from "./Legend";
 
 export function drawMap(container, fileName1, fileName2) {
     const map = d3.select(container);
 
     map.selectAll("*").remove();
 
-    
     var margin = { top: 10, left: 0, right: 0, bottom: 0},
     height = 700 - margin.top - margin.bottom,
     width = 1400 - margin.left - margin.right;
 
-    var svg = d3.select("#map")
-        .append("svg")
+    const svg = map.append("svg")
+        .attr("id", "map-svg")
         .attr("height", height + margin.top + margin.bottom)
-        .attr("width", width + margin.left + margin.right)
-        .attr("transform", "translate(" + margin.left + "," + margin.top + ")")
-        .call(d3.zoom().on("zoom", function (event) {
-            svg.attr("transform", event.transform)
-        }))
-        .append("g")
+        .attr("width", width + margin.left + margin.right);
+
+    const mapGroup = svg.append("g");
+
+    const zoom = d3.zoom()
+        .scaleExtent([1, 8])
+        .on("zoom", function(event) {
+            mapGroup.attr("transform", event.transform);
+        });
+
+    svg.call(zoom);
+    
+    function zoomIn() {
+        svg.transition().call(zoom.scaleBy, 1.5);
+    }
+    
+    function zoomOut() {
+        svg.transition().call(zoom.scaleBy, 0.75);
+    }
 
     Promise.all([
         d3.json("/data/processed/counties-10m.json"),
@@ -93,7 +106,7 @@ export function drawMap(container, fileName1, fileName2) {
             }
         }
         
-        svg.selectAll()
+        mapGroup.selectAll()
             .data(combined)
             .enter().append("path")
             .attr("class", "county")
@@ -102,7 +115,7 @@ export function drawMap(container, fileName1, fileName2) {
         
         const tooltip = createTooltip(container);
 
-        svg.selectAll("path")
+        mapGroup.selectAll("path")
             .on("mouseover", (event, d) => {
                 updateDualTooltip(tooltip, event, d);
             })
@@ -113,5 +126,10 @@ export function drawMap(container, fileName1, fileName2) {
                 tooltip.style("visibility", "hidden");
             });
 
+        const legend = createLegend(mapGroup, width, range, getColor, true);
+
+        mapGroup.append(legend);
     }
+
+    return {zoomIn, zoomOut};
 }

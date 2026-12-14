@@ -16,12 +16,12 @@
 
 .tooltip h3 {
     margin: 0 0 8px;
-    font-size: 16px;
+    font-size: 13px;
 }
 
 .tooltip p {
     margin: 4px 0;
-    font-size: 13px;
+    font-size: 10px;
     background: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%));
     -webkit-background-clip: text;
     background-clip: text;

@@ -8,11 +8,9 @@ export function createTooltip(container) {
         .style("position", "absolute")
         .style("visibility", "hidden")
         .style("pointer-events", "none")
-        .style("background-color", "white")
         .style("border", "solid")
         .style("border-width", "1px")
-        .style("border-radius", "5px")
-        .style("padding", "10px");
+        .style("border-radius", "5px");
 
     return tooltip;
 }
@@ -36,7 +34,7 @@ export function updateTooltip(tooltip, event, d) {
             .style("top", `${event.pageY - 28}px`)
             .style("left", `${event.pageX + 12}px`)
             .html(`
-                <h3>${d.county_name}</h3>
+                <h3>${d.county_name}, ${d.state}</h3>
                 <div id="info">
                     <div id="demcandidate">
                         <p>Democratic Candidate: ${d.dem_candidate}</p>
@@ -47,7 +45,7 @@ export function updateTooltip(tooltip, event, d) {
                         <p>Republican votes: ${d.rep_votes.toLocaleString()}</p>
                     </div>
                 </div>
-                <p>Vote Margin: ${d.electoral_margin}</p>
+                <p>${d.electoral_margin > 0 ? "The Democrats" : "The Republicans"} won by ${Math.abs(d.electoral_margin).toFixed(2)} percentage points</p>
             `);
     }
 }
@@ -73,7 +71,7 @@ export function updateDualTooltip(tooltip, event, d) {
             .style("top", `${event.pageY - 28}px`)
             .style("left", `${event.pageX + 12}px`)
             .html(`
-                <h3>${e.county_name}</h3>
+                <h3>${e.county_name}, ${e.state}</h3>
                 <div id="election">
                     <div id="info">
                         <div id="demcandidate">
@@ -85,7 +83,7 @@ export function updateDualTooltip(tooltip, event, d) {
                             <p>Republican votes: ${e.rep_votes.toLocaleString()}</p>
                         </div>
                     </div>
-                    <p>Vote Margin: ${e.electoral_margin}</p>
+                    <p>${e.electoral_margin > 0 ? "The Democrats" : "The Republicans"} won by ${Math.abs(e.electoral_margin).toFixed(2)} percentage points</p>
                 </div>
                 <div id="election">
                     <div id="info">
@@ -98,9 +96,9 @@ export function updateDualTooltip(tooltip, event, d) {
                             <p>Republican votes: ${f.rep_votes.toLocaleString()}</p>
                         </div>
                     </div>
-                    <p>Vote Margin: ${f.electoral_margin}</p>
+                    <p>${f.electoral_margin > 0 ? "The Democrats" : "The Republicans"} won by ${Math.abs(f.electoral_margin).toFixed(2)} percentage points</p>
                 </div>
-                <p>Shift: ${d.shift}</p>
+                <p>Shifted ${Math.abs(d.shift).toFixed(2)} percentage points ${d.shift > 0 ? "to the Democrats" : "to the Republicans"}</p>
             `);
     }
 }

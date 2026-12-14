@@ -9,11 +9,12 @@ function ComparisonView() {
 
   const [currentFile2, setFile2] = useState('/data/processed/county_results_2024.json');
 
-  const mapRef = useRef(null)
+  const [zoomControls, setZoomControls] = useState(null);
 
   useEffect(() => {
-    return drawMap(mapRef.current, currentFile1, currentFile2)
-  }, [currentFile1, currentFile2])
+      const controls = drawMap("#map", currentFile1, currentFile2);
+      setZoomControls(controls);
+  }, [currentFile1, currentFile2]);
   
   return (
    <div className="Main">
@@ -29,7 +30,11 @@ function ComparisonView() {
         fileName2={currentFile2}
     />
     </div>
-    <div id="map" ref={mapRef}></div>
+    <div className="zoom-controls">
+        <button onClick={zoomControls?.zoomIn}>+</button>
+        <button onClick={zoomControls?.zoomOut}>−</button>
+    </div>
+    <div id="map"></div>
    </div>
   )
 }

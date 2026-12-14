@@ -7,11 +7,12 @@ function ElectionView() {
 
   const [currentFile, setFile] = useState('/data/processed/county_results_2024.json');
 
-  const mapRef = useRef(null)
+  const [zoomControls, setZoomControls] = useState(null);
 
-  useEffect(() => {
-    return drawMap(mapRef.current, currentFile)
-  }, [currentFile])
+    useEffect(() => {
+        const controls = drawMap("#map", currentFile);
+        setZoomControls(controls);
+    }, [currentFile]);
   
   return (
    <div className="Main">
@@ -22,7 +23,11 @@ function ElectionView() {
         <ElectionInfo
             fileName={currentFile}
         />
-        <div id="map" ref={mapRef}></div>
+        <div className="zoom-controls">
+            <button onClick={zoomControls?.zoomIn}>+</button>
+            <button onClick={zoomControls?.zoomOut}>−</button>
+        </div>
+        <div id="map"></div>
    </div>
   )
 }

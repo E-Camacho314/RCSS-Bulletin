@@ -2,6 +2,7 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
+    font-family: 'Times New Roman', Times, serif;
     margin-top: 10px;
     gap: 90px;
     text-align: center;
@@ -14,6 +15,7 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    font-family: 'Times New Roman', Times, serif;
     font-size: 1.25rem;
     display: flex;
     justify-content: center;
@@ -27,11 +29,11 @@
     align-items: center;
 }
 
-#democratic {
+#democratic h3, #democratic p {
     color: hsl(197, 98%, 50%);
 }
 
-#republican {
+#republican h3, #republican p {
     color: hsl(2, 100%, 50%)
 }
 
