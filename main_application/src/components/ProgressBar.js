@@ -1,11 +1,13 @@
 import * as d3 from "d3";
 
-export function drawBar(container, width, demVotes, repVotes, totalVotes) {
+export function drawBar(container, demVotes, repVotes, totalVotes) {
     const bar = d3.select(container);
 
     bar.selectAll("*").remove();
-    
+
     const height = 24;
+
+    const width = container.clientWidth;
 
     const demShare = demVotes / totalVotes;
     const repShare = repVotes / totalVotes;

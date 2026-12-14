@@ -62,13 +62,13 @@ function DualElectionInfo({ fileName1, fileName2 }) {
 
     useEffect(() => {
         if (totalVotes1 > 0) {
-            drawBar(barRef1.current, 350, demVotes1, repVotes1, totalVotes1);
+            drawBar(barRef1.current, demVotes1, repVotes1, totalVotes1);
         }
     }, [demVotes1, repVotes1, totalVotes1]);
 
     useEffect(() => {
         if (totalVotes2 > 0) {
-            drawBar(barRef2.current, 350, demVotes2, repVotes2, totalVotes2);
+            drawBar(barRef2.current, demVotes2, repVotes2, totalVotes2);
         }
     }, [demVotes2, repVotes2, totalVotes2]);
     

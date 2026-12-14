@@ -43,7 +43,7 @@ function ElectionInfo({ fileName }) {
 
     useEffect(() => {
         if (totalVotes > 0) {
-            drawBar(barRef.current, 700, demVotes, repVotes, totalVotes);
+            drawBar(barRef.current, demVotes, repVotes, totalVotes);
         }
     }, [demVotes, repVotes, totalVotes]);
     
