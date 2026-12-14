@@ -14,13 +14,13 @@ function App() {
    <div className="gradient-bg">
     <BrowserRouter>
       <Header />
-      <main style={{ padding: '1rem' }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/election" element={<ElectionView />} />
-          <Route path="/comparison" element={<ComparisonView />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
+      <main>
+          <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/election" element={<ElectionView />} />
+              <Route path="/comparison" element={<ComparisonView />} />
+              <Route path="/about" element={<About />} />
+          </Routes>
       </main>
     </BrowserRouter>
     <Footer />

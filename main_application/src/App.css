@@ -193,3 +193,14 @@
     border-right-color: var(--border);
   }
 }
+
+.gradient-bg {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+main {
+  width: 100%;
+  box-sizing: border-box;
+}

@@ -9,6 +9,7 @@
     border: 1px solid;
     border-image: linear-gradient(90deg, hsl(197, 98%, 50%), hsl(2, 100%, 50%)) 1;
     gap: 75px;
+    box-sizing: border-box;
 }
 
 #header a {
@@ -34,21 +35,18 @@
 
 @media (max-width: 600px) {
     #header {
-        gap: 20px;
-        padding: 6px 12px;
-        min-height: 50px;
+        gap: 8px;
+        padding: 4px 6px;
+        min-height: 42px;
     }
 
     #header a {
-        font-size: 1rem;
-    }
-
-    #header a.active {
-        font-size: 1rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
     }
 
     #header img {
-        width: 50px;
-        height: 35px;
+        width: 32px;
+        height: 28px;
     }
 }
