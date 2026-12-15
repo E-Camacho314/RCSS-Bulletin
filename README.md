@@ -1,6 +1,6 @@
 About the RCSS-Bulletin:
 
-Live Link: https://e-camacho314.github.io/RCSS-Bulletin/
+Live Link: https://rcss-bulletin.vercel.app
 Github Repository: https://github.com/E-Camacho314/RCSS-Bulletin
 
 General Instructions:
