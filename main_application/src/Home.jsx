@@ -17,7 +17,7 @@ function Home() {
     </div>
     <div id="paragraph">
         <h1>Visualizations</h1>
-        The two main visualizations are the Election choropleth map and the Election Comparison chloropleth map:
+        The two main visualizations are the Election choropleth map and the Election Comparison choropleth map:
         <h2>Election Choropleth Map</h2>
         Users have the ability to choose from any of the listed elections to observe the results. 
         Information about each candidate, their total votes, and the total major-party votes in this election are available at the top. 

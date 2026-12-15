@@ -27,7 +27,7 @@ function About() {
     <div id="paragraph">
         <h1>Methodology</h1>
         The initial csv data file was processed by a Python script using Pandas (a data analysis tool), to manipulate the original data into a usable JSON file.
-        The original data had individual records for each candidate, which were then filtered to remove thrid-party candidates, and then the remaining Democratic and Republican rows were merged into one record per county per election.
+        The original data had individual records for each candidate, which were then filtered to remove third-party candidates, and then the remaining Democratic and Republican rows were merged into one record per county per election.
         Afterwards, the script calculates the individual margins for each county via the formula below. From there, the file is split by election year.
         During the rendering process, the comparison visualization completes an additional step by calculating the shift per county between the two chosen elections using the equation below.
         Both margins and shift are shown as percentages.
@@ -58,8 +58,8 @@ function About() {
     <div id="paragraph">
         <h1>Limitations</h1>
         <h2>Alaska</h2>
-        The geographic dataset represents counties, while the election results available in your source use congressional districts for Alaska. 
-        Consequently, Alaska is not displayed the county-level visualization.
+        The geographic dataset represents counties, while the election results available in the source use congressional districts for Alaska. 
+        Consequently, Alaska is not displayed in the county-level visualization.
         <h2>Oglala Lakota County</h2>
         This county's data is only available for the 2016 and 2020 elections. 
         Prior and subsequent elections will only show a gray color and no data.
