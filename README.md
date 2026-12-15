@@ -3,6 +3,16 @@ About the RCSS-Bulletin:
 Live Link: https://e-camacho314.github.io/RCSS-Bulletin/
 Github Repository: https://github.com/E-Camacho314/RCSS-Bulletin
 
+General Instructions:
+git clone https://github.com/E-Camacho314/RCSS-Bulletin
+cd RCSS-Bulletin
+npm install
+npm run dev
+
+Python Data Instructions:
+pip install pandas
+python3 main_application/public/data/processor.py
+
 Project Overview:
 
 The RCSS-Bulletin is an interactive data visualization project exploring county-level results of U.S. presidential elections ranging from 2000 to 2024.
