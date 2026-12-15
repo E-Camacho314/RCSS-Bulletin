@@ -5,13 +5,13 @@ Github Repository: https://github.com/E-Camacho314/RCSS-Bulletin
 
 General Instructions:
 git clone https://github.com/E-Camacho314/RCSS-Bulletin
-cd RCSS-Bulletin
+cd RCSS-Bulletin/main_application
 npm install
 npm run dev
 
 Python Data Instructions:
 pip install pandas
-python3 main_application/public/data/processor.py
+python3 RCSS-Bulletin/main_application/public/data/processor.py
 
 Project Overview:
 
@@ -42,16 +42,18 @@ The initial csv data file was processed by a Python script using Pandas (a data 
 The original data had individual records for each candidate, which were then filtered to remove third-party candidates, and then the remaining Democratic and Republican rows were merged into one record per county per election.
 Afterwards, the script calculates the individual margins for each county via the formula below. From there, the file is split by election year.
 During the rendering process, the comparison visualization completes an additional step by calculating the shift per county between the two chosen elections using the equation below.
-Both margins and shift are shown as percentages.
+Electoral margins are expressed as percentages, while changes between elections are expressed in percentage points.
 
 Electoral Margin:
 
-This calculation results in a positive number indicating a Democratic shift and a negative number to indicate a Republican shift. 
+A positive margin indicates a Democratic advantage, while a negative margin indicates a Republican advantage. A margin of zero indicates an exact tie between the two parties. 
 A net zero would be the result of a tie.
 
 Margin = (D-R) / (D+R) x 100
 
 Electoral Shift:
+
+A positive shift indicates movement toward the Democratic Party, while a negative shift indicates movement toward the Republican Party. A shift of zero indicates no change in the county's electoral margin between the two elections.
 
 Shift = Margin^E2 - Margin^E1
 
@@ -104,16 +106,16 @@ Public Domain
 
 The following portraits are credited to their respective U.S. federal government sources and are identified as public domain:
 
-Barack Obama (2008): United States Senate. Source.
+Barack Obama (2008): United States Senate.
 
-John Kerry (2004): United States Senate. Source.
+John Kerry (2004): United States Senate.
 
-Al Gore (2000): Executive Office of the President of the United States. Source.
+Al Gore (2000): Executive Office of the President of the United States.
 
-Kamala Harris (2024): Office of the Vice President of the United States. Source.
+Kamala Harris (2024): Office of the Vice President of the United States.
 
-John McCain (2008): United States Senate. Source.
+John McCain (2008): United States Senate.
 
-George W. Bush (2004): Photograph by Eric Draper, U.S. Department of Defense. Source.
+George W. Bush (2004): Photograph by Eric Draper, U.S. Department of Defense.
 
 This is an independent, nonpartisan data visualization project and is not affiliated with or endorsed by any of the photographers or institutions credited above.
