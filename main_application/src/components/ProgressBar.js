@@ -5,7 +5,8 @@ export function drawBar(container, demVotes, repVotes, totalVotes) {
 
     bar.selectAll("*").remove();
 
-    const height = 24;
+    const barHeight = 25;
+    const height = 25;
 
     const width = container.clientWidth;
 
@@ -49,4 +50,12 @@ export function drawBar(container, demVotes, repVotes, totalVotes) {
         .transition()
         .duration(60)
         .attr("width", repWidth);  
+
+    svg.append("line")
+        .attr("x1", width / 2)
+        .attr("x2", width / 2)
+        .attr("y1", 0)
+        .attr("y2", barHeight)
+        .attr("stroke", "#000")
+        .attr("stroke-width", 2);
 }
