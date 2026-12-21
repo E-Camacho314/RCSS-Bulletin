@@ -19,6 +19,7 @@ export default function DualSelector({selected1, selected2, onChange1, onChange2
                     <button
                         key={election.year}
                         className={selected1 === election.file ? "selected" : ""}
+                        disabled={selected2 === election.file}
                         onClick={() => onChange1(election.file)}
                     >
                         {election.year}
@@ -30,6 +31,7 @@ export default function DualSelector({selected1, selected2, onChange1, onChange2
                     <button
                         key={election.year}
                         className={selected2 === election.file ? "selected" : ""}
+                        disabled={selected1 === election.file}
                         onClick={() => onChange2(election.file)}
                     >
                         {election.year}
