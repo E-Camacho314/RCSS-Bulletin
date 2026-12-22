@@ -2,7 +2,7 @@ import { createTooltip, updateTooltip } from "./Tooltip";
 import { createLegend } from "./Legend";
 import * as d3 from "d3";
 
-export function updateMap(svg, path, container, width, combined) {
+export function updateMap(outersvg, innersvg, path, container, width, combined) {
 
     console.log(combined)
 
@@ -33,7 +33,7 @@ export function updateMap(svg, path, container, width, combined) {
         }
     }
     
-    svg.selectAll()
+    innersvg.selectAll()
         .data(combined)
         .enter().append("path")
         .attr("class", "county")
@@ -44,7 +44,7 @@ export function updateMap(svg, path, container, width, combined) {
 
     const tooltip = createTooltip(container);
 
-    svg.selectAll("path")
+    innersvg.selectAll("path")
         .on("mouseover", (event, d) => {
             updateTooltip(tooltip, event, d);
         })
@@ -55,7 +55,7 @@ export function updateMap(svg, path, container, width, combined) {
             tooltip.style("visibility", "hidden");
         });
     
-    const legend = createLegend(svg, width, range, getColor, false);
+    const legend = createLegend(outersvg, width, range, getColor, false);
 
-    svg.append(legend);
+    outersvg.append(legend);
 }

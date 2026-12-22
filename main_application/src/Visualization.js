@@ -14,8 +14,7 @@ export function drawMap(container, fileName) {
     const svg = map.append("svg")
         .attr("id", "map-svg")
         .attr("viewBox", `0 0 ${width} ${height}`)
-        .attr("height", height + margin.top + margin.bottom)
-        .attr("width", width + margin.left + margin.right);
+        .attr("preserveAspectRatio", "xMidYMid meet");
 
     const mapGroup = svg.append("g");
 
@@ -51,14 +50,19 @@ export function drawMap(container, fileName) {
             ...results.find(result => result.county_fips === county.id)
         }));
 
-        var projection = d3.geoAlbersUsa()
-        .translate([ width / 2, height / 2])
-        .scale(1000);
+        const projection = d3.geoAlbersUsa()
+            .fitExtent(
+                [[30, 20], [width - 30, height - 20]],
+                {
+                    type: "FeatureCollection",
+                    features: counties
+                }
+            );
 
         var path = d3.geoPath()
             .projection(projection);
 
-        updateMap(mapGroup, path, container, width, combined);
+        updateMap(svg, mapGroup, path, container, width, combined);
     
     }).catch(error => console.error(error));
 

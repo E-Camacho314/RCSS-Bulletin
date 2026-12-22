@@ -15,8 +15,7 @@ export function drawMap(container, fileName1, fileName2) {
     const svg = map.append("svg")
         .attr("id", "map-svg")
         .attr("viewBox", `0 0 ${width} ${height}`)
-        .attr("height", height + margin.top + margin.bottom)
-        .attr("width", width + margin.left + margin.right);
+        .attr("preserveAspectRatio", "xMidYMid meet");
 
     const mapGroup = svg.append("g");
 
@@ -73,16 +72,21 @@ export function drawMap(container, fileName1, fileName2) {
     
     }).catch(error => console.error(error));
 
-    var projection = d3.geoAlbersUsa()
-        .translate([ width / 2, height / 2])
-        .scale(1000)
-
-    var path = d3.geoPath()
-        .projection(projection)
-
     function ready (combined) {
 
         console.log(combined)
+
+        const projection = d3.geoAlbersUsa()
+            .fitExtent(
+                [[30, 20], [width - 30, height - 20]],
+                {
+                    type: "FeatureCollection",
+                    features: combined
+                }
+            );
+
+        var path = d3.geoPath()
+            .projection(projection)
 
         const shifts = combined.map(d => +d.shift);
         
@@ -128,9 +132,9 @@ export function drawMap(container, fileName1, fileName2) {
                 tooltip.style("visibility", "hidden");
             });
 
-        const legend = createLegend(mapGroup, width, range, getColor, true);
+        const legend = createLegend(svg, width, range, getColor, true);
 
-        mapGroup.append(legend);
+        svg.append(legend);
     }
 
     return {zoomIn, zoomOut};
