@@ -14,7 +14,8 @@ export function updateMap(svg, path, container, width, combined) {
     };
 
     const getColor = function(val) { 
-        const intensity = Math.abs(val) / Math.abs(range.max);
+        const maxAbs = Math.max(Math.abs(range.min), Math.abs(range.max));
+        const intensity = Math.min(Math.abs(val) / maxAbs, 1);
         const lightness = 80 - (intensity * 48);
 
         if (val > 0) {
